@@ -1,6 +1,63 @@
 <?php
     session_start();
     include 'database/connect_db.php';
+$errors = [];
+$old = ['name' => '', 'email' => '', 'phone' => '', 'reference' => '', 'subject' => '', 'message' => ''];
+$allowedSubjects = ['Booking problem', 'Refund or cancellation', 'Payment issue', 'Feedback or suggestion', 'Other'];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    foreach ($old as $key => $unused) {
+        $old[$key] = trim($_POST[$key] ?? '');
+    }
+
+    if ($old['name'] === '' || mb_strlen($old['name']) > 100) {
+        $errors['name'] = 'Please enter your name.';
+    }
+    if (!filter_var($old['email'], FILTER_VALIDATE_EMAIL) || mb_strlen($old['email']) > 150) {
+        $errors['email'] = 'Please enter a valid email.';
+    }
+    if ($old['phone'] !== '' && !preg_match('/^[0-9+\-\s]{9,15}$/', $old['phone'])) {
+        $errors['phone'] = 'Please enter a valid phone number.';
+    }
+    if (mb_strlen($old['reference']) > 20) {
+        $errors['reference'] = 'Booking reference is too long.';
+    }
+    if (!in_array($old['subject'], $allowedSubjects, true)) {
+        $errors['subject'] = 'Please choose a subject.';
+    }
+    if ($old['message'] === '' || mb_strlen($old['message']) > 500) {
+        $errors['message'] = 'Please enter a message (max 500 characters).';
+    }
+
+    if (empty($errors)) {
+        $phone = $old['phone'] === '' ? null : $old['phone'];
+        $ref   = $old['reference'] === '' ? null : $old['reference'];
+
+        $stmt = $conn->prepare(
+            'INSERT INTO contact_queries (name, email, phone, booking_reference, subject, message)
+             VALUES (?, ?, ?, ?, ?, ?)'
+        );
+        $stmt->bind_param('ssssss', $old['name'], $old['email'], $phone, $ref, $old['subject'], $old['message']);
+
+        if ($stmt->execute()) {
+            $stmt->close();
+            $_SESSION['contact_sent_name'] = $old['name'];
+            header('Location: contact.php?sent=1');
+            exit;
+        }
+        $stmt->close();
+        $errors['form'] = 'Something went wrong saving your message. Please try again.';
+    }
+}
+
+$sent = isset($_GET['sent']) && isset($_SESSION['contact_sent_name']);
+$sentName = '';
+if ($sent) {
+    $sentName = $_SESSION['contact_sent_name'];
+    unset($_SESSION['contact_sent_name']); 
+}
+
+function e($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -10,7 +67,6 @@
     <title>☕︎ Contact Us</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/contact.css">
-     <!-- Fonts (COPY FOR ALL PAGES)-->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Limelight&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 </head>
@@ -114,7 +170,6 @@
     const messageBox = document.getElementById('message');
     const counter = document.getElementById('counter');
 
-    // Character counter
     messageBox.addEventListener('input', function () {
       counter.textContent = messageBox.value.length + ' / 500';
     });
