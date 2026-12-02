@@ -1,0 +1,133 @@
+
+:root {
+    --login-bg: #2a1c15;
+    --login-card: #f4e8d6;
+    --login-ink: #2a1c15;
+    --login-accent: #8a4b2a;
+    --login-accent-hover: #6e3a1f;
+    --login-border: #cdb89b;
+    --login-error: #a62b1f;
+}
+
+.login-page {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1rem;
+    background: var(--login-bg);
+    font-family: 'PT Serif', serif;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 2.25rem 2rem;
+    background: var(--login-card);
+    color: var(--login-ink);
+    border: 2px solid var(--login-border);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.login-card h2 {
+    margin: 0 0 0.25rem;
+    font-family: 'Limelight', cursive;
+    font-size: 2rem;
+    font-weight: 400;
+    text-align: center;
+}
+
+.login-sub {
+    margin: 0 0 1.5rem;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.login-error {
+    margin: 0 0 1rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--login-error);
+    border-radius: 8px;
+    background: #fbe4e0;
+    color: var(--login-error);
+    font-size: 0.95rem;
+}
+
+.login-card .field {
+    margin-bottom: 1.1rem;
+}
+
+.login-card label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 700;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 1.5px solid var(--login-border);
+    border-radius: 8px;
+    background: #fffaf2;
+    color: var(--login-ink);
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.login-card input:focus-visible {
+    outline: 3px solid var(--login-accent);
+    outline-offset: 1px;
+}
+
+.login-card .error-msg {
+    display: block;
+    min-height: 1.1em;
+    margin-top: 0.25rem;
+    color: var(--login-error);
+    font-size: 0.85rem;
+}
+
+.login-card .btn {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--login-accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.login-card .btn:hover {
+    background: var(--login-accent-hover);
+}
+
+.login-alt {
+    margin: 1.25rem 0 0;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.login-alt a {
+    color: var(--login-accent);
+    font-weight: 700;
+}
+
+/* Phone layout */
+@media (max-width: 600px) {
+    .login-page {
+        align-items: flex-start;
+        padding: 1.5rem 0.75rem;
+    }
+
+    .login-card {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .login-card h2 {
+        font-size: 1.7rem;
+    }
+}
