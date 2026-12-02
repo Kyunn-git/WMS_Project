@@ -22,6 +22,7 @@
             <a href="Movies.php">Book</a>
             <a href="menu.php">Menu</a>
             <a href="contact.php">Contact Us</a>
+            <a href="login.php">Login</a>
     </div>
     </div>
     <div id="navVertical" style="z-index: 2;">
