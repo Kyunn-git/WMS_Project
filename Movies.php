@@ -1,6 +1,7 @@
 <?php
     session_start();
     include 'database/connect_db.php';
+    $_SESSION['booking'] = ['currentlyBooking'];
 ?>
 <!DOCTYPE html>
 <html lang="en">

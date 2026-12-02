@@ -11,8 +11,5 @@ if(!$conn){
     echo "connection not created!";
 
 }
-else{
-    echo"connection created";
-}
 
 ?>
