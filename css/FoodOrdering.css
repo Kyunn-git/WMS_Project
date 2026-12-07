@@ -1,53 +1,51 @@
-
 html {
     scroll-behavior: smooth;
 }
 
-body {
-    font-family: "PT Serif", serif;
-}
-
-.sidebar{
+.sidebar {
     position: fixed;
-    bottom: 0;
+    top: 8%;
     left: 0;
-    height: 90%;
+    height: 100vh;
     width: 15vw;
     background-color: #000;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    margin-top: 10%;
 }
-
-
-.sidebar h2 {
-    color: blanchedalmond;
-}
-
 
 .sidebar button {
     padding: 10px 20px;
     border: none;
     background: none;
-    color: blanchedalmond;
     cursor: pointer;
     text-align: center;
-    height: 10vh;
-    width: 8vw;
+    color: antiquewhite;
+    min-height: 60px;
+    width: 90%;
 }
 
-
-main{
-    margin-top: 10%;
+main {
+    margin-top: 5%;
+    margin-left: 15vw;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    margin-left: 15vw;
 }
 
-.Foods{
+.FoodCatogaries {
+    width: 100%;
+    scroll-margin-top: 100px;
+}
+
+.FoodCatogaries hr {
+    width: 80%;
+    margin-left: 0;
+}
+
+.Foods {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -55,13 +53,20 @@ main{
     gap: 20px;
 }
 
-.FoodBox{
+.FoodBox {
     padding: 1%;
-    border: 1px solid black;
+    border: 1px solid antiquewhite;
     border-radius: 5px;
     width: 15vw;
-    height: 5%;
-    
+    min-width: 150px;
+    height: auto;
+}
+
+.FoodBox img {
+    width: 100%;
+    height: 25vh;
+    border-radius: 10px;
+    object-fit: contain;
 }
 
 .counter {
@@ -72,53 +77,37 @@ main{
 }
 
 .counter button {
-    width: 3vw;
-    height: 5vh;
+    width: 40px;
+    height: 40px;
     cursor: pointer;
     border: 1px solid black;
     border-radius: 5px;
 }
 
 .quantity {
-    font-size: 4vh;
-}
-
-.FoodBox img{
-    width: 100%;
-    height: 25vh;
-    border-radius: 10px;
-    object-fit: contain;
-}
-
-.FoodCatogaries {
-    scroll-margin-top: 100px;
-    scroll-margin-left: 300px;
-}
-
-.FoodCatogaries hr {
-    width: 80vw;
+    font-size: 1.5rem;
 }
 
 #foodcart {
     display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: center;
     text-align: center;
     font-family: "PT Serif", serif;
     font-weight: bold;
     position: fixed;
-    bottom: 2vw;
-    right: 2vw;
+    bottom: 20px;
+    right: 20px;
     background-color: #FFE2D1;
     color: #4F0E14;
-    width: 7vw;
-    height: 7vw;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
-    font-size: 2em;
+    font-size: 1.5rem;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
     cursor: pointer;
     transition: transform 0.2s ease, background-color 0.2s ease;
+    z-index: 1500;
 }
 
 #foodcart:hover {
@@ -130,13 +119,14 @@ main{
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     background-color: rgba(0, 0, 0, 0.8);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 2000;
+    padding: 15px;
 }
 
 .receipt {
@@ -144,6 +134,9 @@ main{
     color: #4F0E14;
     padding: 30px;
     width: 350px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
     border-radius: 12px;
     font-family: "PT Serif", serif;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
@@ -165,6 +158,7 @@ main{
 .receiptbtns {
     display: flex;
     justify-content: space-between;
+    gap: 10px;
     margin-top: 20px;
 }
 
@@ -175,6 +169,7 @@ main{
     font-family: "PT Serif", serif;
     font-weight: bold;
     cursor: pointer;
+    flex: 1;
 }
 
 .closebtn {
@@ -185,4 +180,148 @@ main{
 .checkoutbtn {
     background-color: #4F0E14;
     color: #FFE2D1;
+}
+
+
+
+@media screen and (max-width: 1024px) {
+
+    .FoodBox {
+        width: 30%;
+        min-width: 180px;
+    }
+
+    .FoodBox img {
+        height: 180px;
+    }
+
+    .sidebar {
+        width: 18vw;
+    }
+
+    main {
+        margin-left: 18vw;
+    }
+}
+
+
+
+@media screen and (max-width: 600px) {
+
+    .sidebar {
+        position: fixed;
+        top: 60px; 
+        left: 0;
+        bottom: 0;
+        width: 22%;
+        height: calc(100vh - 60px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 5px;
+    }
+
+    .sidebar h2 {
+        font-size: 0.85rem;
+    }
+
+    .sidebar button {
+        width: 100%;
+        height: auto;
+        min-height: 50px;
+        padding: 8px 2px;
+        font-size: 0.7rem;
+        overflow-wrap: anywhere;
+    }
+
+    main {
+        margin-left: 24%;
+        margin-top: 30px;
+        padding: 10px;
+        width: 78%;
+    }
+
+    .FoodCatogaries {
+        width: 100%;
+        scroll-margin-top: 85px;
+    }
+
+    .FoodCatogaries hr {
+        width: 100%;
+    }
+
+    .Foods {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .FoodBox {
+        width: 37%;
+        min-width: 0;
+        padding: 8px;
+    }
+
+    .FoodBox img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .counter {
+        gap: 5px;
+    }
+
+    .counter button {
+        width: 30px;
+        height: 30px;
+    }
+
+    .quantity {
+        font-size: 1rem;
+    }
+
+    #foodcart {
+        width: 55px;
+        height: 55px;
+        font-size: 1rem;
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .popupcart {
+        padding: 15px;
+        width: 92vw;
+    }
+
+    .receipt {
+        width: 100%;
+        max-width: 350px;
+        padding: 20px;
+    }
+}
+
+@media screen and (max-width: 360px) {
+
+    .Foods {
+        grid-template-columns: 1fr;
+    }
+
+    .FoodBox img {
+        height: 180px;
+    }
+
+    .sidebar h2 {
+        font-size: 0.85rem;
+    }
+
+    .sidebar button {
+        font-size: 0.75rem;
+        padding: 8px;
+    }
+
 }
