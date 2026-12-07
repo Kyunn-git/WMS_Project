@@ -7,16 +7,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
     $confirm_password = $_POST['confirm_password'] ?? '';
-    $b_day = (int)($_POST['birthday_day'] ?? 0);
-    $b_month = (int)($_POST['birthday_month'] ?? 0);
+    $birthday = (date)($_POST['birthday'] ?? '');
+    // $b_day = (int)($_POST['birthday_day'] ?? 0);
+    // $b_month = (int)($_POST['birthday_month'] ?? 0);
 
-    if (empty($username) || empty($email) || empty($password) || $b_day < 1 || $b_day > 31 || $b_month < 1 || $b_month > 12) {
-        header("Location: ../register.html?error=empty_fields");
+    if (empty($username) || empty($email) || empty($password) || empty($birthday)) {
+        header("Location: ./signup.php?error=empty_fields");
         exit();
     }
 
     if ($password !== $confirm_password) {
-        header("Location: ../register.html?error=password_mismatch");
+        header("Location: ./signup.php?error=password_mismatch");
         exit();
     }
 
@@ -24,26 +25,26 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     try {
         $stmt = $pdo->prepare(
-            "INSERT INTO users (username, email, user_password, birthday_day, birthday_month) 
-             VALUES (?, ?, ?, ?, ?)"
+            "INSERT INTO users (username, email, user_password, birthday) 
+             VALUES (?, ?, ?, ?)"
         );
-        $stmt->execute([$username, $email, $hashed_password, $b_day, $b_month]);
+        $stmt->execute([$username, $email, $hashed_password, $birthday]);
 
-        header("Location: ../login.html?registered=true");
+        header("Location: ./signup.php?registered=true");
         exit();
     } catch (PDOException $e) {
         if ($e->getCode() == 23000) {
-            header("Location: ../register.html?error=email_taken");
+            header("Location: ./signup.php?error=email_taken");
             exit();
         }
-        header("Location: ../register.html?error=server_error");
+        header("Location: ./signup.php?error=server_error");
         exit();
     }
-} else {
-    // Block direct GET access to this script
-    header("Location: ../register.html");
-    exit();
-}
+// } else {
+//      // Block direct GET access to this script
+//      header("Location: ./signup.php");
+//      exit();
+ }
 ?>
 
 <!DOCTYPE html>
@@ -75,30 +76,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <label>Birthday</label>
             <div class="birthday-inputs">
-                <select name="birthday_day" id="birthday_day" required>
-                    <option value="">Day</option>
-                </select>
-                <select name="birthday_month" id="birthday_month" required>
-                    <option value="">Month</option>
-                    <option value="1">January</option>
-                    <option value="2">February</option>
-                    <option value="3">March</option>
-                    <option value="4">April</option>
-                    <option value="5">May</option>
-                    <option value="6">June</option>
-                    <option value="7">July</option>
-                    <option value="8">August</option>
-                    <option value="9">September</option>
-                    <option value="10">October</option>
-                    <option value="11">November</option>
-                    <option value="12">December</option>
-                </select>
+                <input type="date" id="birthday" name="birthday" required>
             </div>
 
             <button type="submit">Register</button>
         </form>
 
-        <p>Already have an account? <a href="login.html">Log in here</a></p>
+        <p>Already have an account? <a href="login.php">Log in here</a></p>
     </main>
 
     <script src="register.js"></script>
