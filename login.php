@@ -83,7 +83,7 @@ include 'database/connect_db.php';
                 <button class="btn" type="submit">Log in</button>
             </form>
 
-            <p class="login-alt">New here? <a href="register.php">Create an account</a></p>
+            <p class="login-alt">New here? <a href="signup.php">Create an account</a></p>
         </section>
     </main>
 
