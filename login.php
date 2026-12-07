@@ -19,6 +19,7 @@ if(isset($_POST['submit'])){
         $stmt->fetch();
 
         if(password_verify($password, $hash_pass)){
+            //login successful! store variables
             $message = "Login Successful";
             session_start();
             $_SESSION['email'] = $email;

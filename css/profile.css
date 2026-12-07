@@ -1,0 +1,22 @@
+.mainwrapper{
+    display: flex;
+    justify-content:space-around;
+    padding-top: 10vh;
+}
+
+.profileLeft, .profileRight{
+    background-color: black;
+}
+
+.profileLeft{
+    width: 30%;
+}
+
+.profileRight{
+    width: 50%;
+}
+
+.profileRight h2{
+    text-align: center;
+
+}
