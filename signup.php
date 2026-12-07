@@ -73,8 +73,9 @@ include 'database/connect_db.php';
             <a href="login.php">Login</a>
         </div>
     </div>
-        <script src="navbar.js"></script>
-    <main class="auth-container">
+    <script src="navbar.js"></script>
+<div class="wrapper">
+    <section class="card">
         <h2>Create an Account</h2>
 
         <form method="POST">
@@ -92,6 +93,7 @@ include 'database/connect_db.php';
         <?php echo $message; ?>
         <?php endif; ?>
         <p>Already have an account? <a href="login.php">Log in here</a></p>
-    </main>
+    </section>
+</div>
 </body>
 </html>

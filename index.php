@@ -29,7 +29,7 @@
     <div id="navVertical" style="z-index: 2;">
         <span id="pullNav" onclick="toggleSidebar()">></span>
         <h1><a href="index.php">Coffee Roll</a></h1>
-        <div class="navbuttonsV">
+        <div class="navbuttons">
             <a href="Movies.php">Book</a>
             <a href="menu.php">Menu</a>
             <a href="contact.php">Contact Us</a>
