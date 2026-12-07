@@ -1,16 +1,39 @@
-<?
-    session_start();
-    include 'database/connect_db.php';
+<?php
+session_start();
+include 'database/connect_db.php';
 
-    if(isset($_POST["submit"])){
-        $email = $_POST["email"];
-        $password = $_POST["password"];
+$message="";
 
-        
+if(isset($_POST['submit'])){
+    $email = $_POST["email"];
+    $password = $_POST["password"];
 
+    // get password from database
+
+    $stmt = $conn->prepare("SELECT user_password FROM users WHERE email = ?");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $stmt->store_result();
+
+    if ($stmt->num_rows > 0){
+        $stmt->bind_result($hash_pass);
+        $stmt->fetch();
+
+        if(password_verify($password, $hash_pass)){
+            $message = "Login Successful";
+            session_start();
+            $_SESSION['email'] = $email;
+            header("Location: profile.php");
+            exit();
+        } else{
+            $message = "<br> Incorrect Password";
         }
+        } else{
+            $message = "<br> Email not found. Register first!";
+        }
+        $stmt->close();
+    }
 
-    
 ?>
 
 <!DOCTYPE html>
@@ -50,15 +73,17 @@
     <div class="wrapper">
         <section class="card">
         <h1>Login</h1>
-        <form id="loginForm" novalidate>
+        <form id="loginForm" method="POST">
             <label for="email">Email</label>
             <input type="text" id="email" name="email" autocomplete="email" required>
 
             <label for="password">Password</label>
             <input type="password" id="password" name="password" autocomplete="current-password" required>
 
-            <p class="message" id="message" role="alert"></p>
+             <button class="submit_button" type="submit" name="submit">login</button> 
 
+            <?php if($message) ?>
+            <?php echo $message ?>
             <p class="switch">Don’t have an account? <a href="signup.php">Sign up here!</a></p>
         </form>
         </section>
