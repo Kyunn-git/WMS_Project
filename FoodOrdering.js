@@ -115,7 +115,7 @@ function checkoutCart() {
     
     let subtotal = localStorage.getItem('cafeSubtotal') || 0;
     alert("Order confirmed! See you then! 🎥");
-    window.location.href = "confirmation.html"; 
+    window.location.href = "confirmation.php"; 
 
 }
 
