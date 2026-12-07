@@ -3,10 +3,9 @@ session_start();
 include 'database/connect_db.php';
 
 $message="";
-
-if(isset($_POST['submit'])){
-    $email = $_POST["email"];
-    $password = $_POST["password"];
+if(isset($_GET['submit'])){
+    $email = $_GET["email"];
+    $password = $_GET["password"];
 
     // get password from database
 
@@ -73,7 +72,7 @@ if(isset($_POST['submit'])){
     <div class="wrapper">
         <section class="card">
         <h1>Login</h1>
-        <form id="loginForm" method="POST">
+        <form id="loginForm" method="GET">
             <label for="email">Email</label>
             <input type="text" id="email" name="email" autocomplete="email" required>
 
