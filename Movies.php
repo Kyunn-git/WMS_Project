@@ -1,7 +1,6 @@
 <?php
     session_start();
     include 'database/connect_db.php';
-    $_SESSION['booking'] = ['currentlyBooking'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -14,7 +13,6 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Limelight&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-</head>
     <title>☕︎ Movies</title>
 </head>
 <body>
@@ -24,7 +22,11 @@
             <a href="Movies.php">Book</a>
             <a href="menu.php">Menu</a>
             <a href="contact.php">Contact Us</a>
-            <a href="login.php">Login</a>
+            <?php if (isset($_SESSION['username'])): ?>
+            <a href="logout.php">Logout (<?= htmlspecialchars($_SESSION['username']) ?>)</a>
+            <?php else: ?>
+                <a href="login.php">Login</a>
+            <?php endif; ?>
     </div>
     </div>
     <div id="navVertical" style="z-index: 2;">
@@ -58,8 +60,7 @@
                 <p>Release: 2026</p>
                 <p>A mysterious journey into the unknown...</p>
                 <p>15/11/2026 | 3:00PM-5:00PM</p>
-                <a href="seatBooking.php?movie=The%20Crystal%20Seer" class="book-btn">Book Now!</a>
-            </div>
+                <a href="seatBooking.php?movie=The%20Crystal%20Seer&date=2026-11-15" class="book-btn">Book Now!</a>            </div>
         </div>
         <div class="movie movie2" data-category="november">
             <div class="showinfo">
@@ -67,8 +68,7 @@
                 <p>Release: 1957</p>
                 <p>A thrilling adventure through time...</p>
                 <p>19/11/2026 | 11:00AM-1:00PM</p>
-               <a href="seatBooking.php?movie=Kronos" class="book-btn">Book Now!</a>
-            </div>
+                <a href="seatBooking.php?movie=Kronos&date=2026-11-19" class="book-btn">Book Now!</a>            </div>
         </div>
         <div class="movie movie3" data-category="november">
             <div class="showinfo">
@@ -76,8 +76,7 @@
                 <p>Release: 1982</p>
                 <p>A timeless tale of love and sacrifice...</p>
                 <p>21/11/2026 | 7:00PM-9:00PM</p>
-                <a href="seatBooking.php?movie=La%20Traviata" class="book-btn">Book Now!</a>
-            </div>
+                <a href="seatBooking.php?movie=La%20Traviata&date=2026-11-21" class="book-btn">Book Now!</a>            </div>
         </div>
         <div class="movie movie4" data-category="december">
             <div class="showinfo">
@@ -85,8 +84,7 @@
                 <p>Release: 2001</p>
                 <p>The supernatural adventure of a little heroine...</p>
                 <p>01/12/2026 | 11:00AM-1:00PM</p>
-                <a href="seatBooking.php?movie=Spirited%20Away" class="book-btn">Book Now!</a>
-            </div>
+                <a href="seatBooking.php?movie=Spirited%20Away&date=2026-12-01" class="book-btn">Book Now!</a>            </div>
         </div>
         <div class="movie movie5" data-category="december">
             <div class="showinfo">
@@ -94,7 +92,7 @@
                 <p>Release: 1994</p>
                 <p>A look back on Hong Kong's history...</p>
                 <p>06/12/2026 | 5:00PM-7:00PM</p>
-                <a href="seatBooking.php?movie=Hong%20Kong%201997" class="book-btn">Book Now!</a>
+                <a href="seatBooking.php?movie=Hong%20Kong%201997&date=2026-12-06" class="book-btn">Book Now!</a>
             </div>
         </div>
         <div class="movie movie6">

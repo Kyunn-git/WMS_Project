@@ -106,7 +106,7 @@ function checkoutCart() {
         const emptyCartMsg = confirm("Your cart is empty. Do you want to continue without ordering anything?");
         if (emptyCartMsg) {
             alert("Order confirmed! See you then! 🎥");
-            window.location.href = "confirmation.html"; 
+            window.location.href = "confirmation.php"; 
         } else {
             closeCart();    
         }
