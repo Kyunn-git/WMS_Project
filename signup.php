@@ -2,49 +2,39 @@
 session_start();
 include 'database/connect_db.php';
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $username = trim($_POST['username'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $password = $_POST['password'] ?? '';
-    $confirm_password = $_POST['confirm_password'] ?? '';
-    $birthday = (date)($_POST['birthday'] ?? '');
-    // $b_day = (int)($_POST['birthday_day'] ?? 0);
-    // $b_month = (int)($_POST['birthday_month'] ?? 0);
+    $message="";
+    if(isset($_POST['submit'])){
+        $username = $_POST["username"];
+        $password = $_POST["password"];
+        $email = $_POST["email"];
+        $birthday = $_POST["birthday"];
 
-    if (empty($username) || empty($email) || empty($password) || empty($birthday)) {
-        header("Location: ./signup.php?error=empty_fields");
-        exit();
-    }
+        $hashed_pass = password_hash($password, PASSWORD_DEFAULT);
 
-    if ($password !== $confirm_password) {
-        header("Location: ./signup.php?error=password_mismatch");
-        exit();
-    }
+        //check email
+        $checkEmailStmt = $conn->prepare("SELECT email FROM users WHERE email = ?");
+        $checkEmailStmt->bind_param("s", $email);
+        $checkEmailStmt->execute();
+        $checkEmailStmt->store_result();
 
-    $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-
-    try {
-        $stmt = $pdo->prepare(
-            "INSERT INTO users (username, email, user_password, birthday) 
-             VALUES (?, ?, ?, ?)"
-        );
-        $stmt->execute([$username, $email, $hashed_password, $birthday]);
-
-        header("Location: ./signup.php?registered=true");
-        exit();
-    } catch (PDOException $e) {
-        if ($e->getCode() == 23000) {
-            header("Location: ./signup.php?error=email_taken");
-            exit();
+        if($checkEmailStmt->num_rows > 0){
+            $message ="Email already registered.";
         }
-        header("Location: ./signup.php?error=server_error");
-        exit();
+        else{
+            $query = "INSERT INTO users(id, username, email, user_password, birthday) VALUES('', '$username', '$email', '$hashed_pass','$birthday')";
+        if(mysqli_query($conn, $query)){
+            echo "DATA INSERTED SUCCESSFULLY";
+            
+        }
+        
+        else{
+            echo"error";
+        }
+        
+     }
+        
     }
-// } else {
-//      // Block direct GET access to this script
-//      header("Location: ./signup.php");
-//      exit();
- }
+
 ?>
 
 <!DOCTYPE html>
@@ -54,37 +44,54 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - Coffee Roll</title>
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/signup.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <!-- Fonts (COPY FOR ALL PAGES)-->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Limelight&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <div id="navbar" style="z-index: 2;">
+        <h1><a href="index.php">Coffee Roll</a></h1>
+        <div class="navbuttons">
+            <a href="Movies.php">Book</a>
+            <a href="menu.php">Menu</a>
+            <a href="contact.php">Contact Us</a>
+            <a href="login.php">Login</a>
+    </div>
+    </div>
+    <div id="navVertical" style="z-index: 2;">
+        <span id="pullNav" onclick="toggleSidebar()">></span>
+        <h1><a href="index.php">Coffee Roll</a></h1>
+        <div class="navbuttonsV">
+            <a href="Movies.php">Book</a>
+            <a href="menu.php">Menu</a>
+            <a href="contact.php">Contact Us</a>
+            <a href="login.php">Login</a>
+        </div>
+    </div>
+        <script src="navbar.js"></script>
     <main class="auth-container">
         <h2>Create an Account</h2>
-        
-        <p id="form-error" style="color: red; display: none;"></p>
 
-        <form id="register-form" action="auth/authorisation.php" method="POST">
+        <form method="POST">
             <label for="username">Username</label>
-            <input type="text" id="username" name="username" required>
-
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required>
-
+            <input type="text" id="username" name="username" required><br>
             <label for="password">Password</label>
-            <input type="password" id="password" name="password" minlength="8" required>
-
-            <label for="confirm_password">Confirm Password</label>
-            <input type="password" id="confirm_password" name="confirm_password" required>
-
-            <label>Birthday</label>
-            <div class="birthday-inputs">
-                <input type="date" id="birthday" name="birthday" required>
-            </div>
-
-            <button type="submit">Register</button>
+            <input type="password" id="password" name="password" required><br>
+            <label for="email">Email</label>
+            <input type="text" id="email" name="email" required><br>
+            <label for="birthday">Birthday</label>
+            <input type="date" id="birthday" name="birthday" required><br>
+            <button class="submit_button" type="submit" name="submit">Register</button> 
         </form>
-
+        <?php if ($message): ?>
+        <?php echo $message; ?>
+        <?php endif; ?>
         <p>Already have an account? <a href="login.php">Log in here</a></p>
     </main>
-
-    <script src="register.js"></script>
 </body>
 </html>
