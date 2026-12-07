@@ -2,46 +2,25 @@
 session_start();
 include 'database/connect_db.php'; 
 
-if (isset($_SESSION['username'])) {
-    header('Location: index.php');
-    exit;
-}
+    if(isset($_POST['submit'])){
+        $username = $_POST['user'];
+        $password = $_POST['pass'];
 
-$error = '';
-$username = '';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = trim($_POST['username'] ?? '');
-    $password = $_POST['password'] ?? '';
-
-    if ($username === '' || $password === '') {
-        $error = 'Please enter your username and password.';
-    } else {
-        $stmt = $conn->prepare('SELECT * FROM users WHERE username = ? LIMIT 1');
-        $stmt->bind_param('s', $username);
-        $stmt->execute();
-        $result = $stmt->get_result();
-        $user = $result->fetch_assoc();
-        $stmt->close();
-
-
-        if ($user) {
-            $stored = $user['password'];
-            $match = password_verify($password, $stored) || hash_equals($stored, $password);
+        $sql = "select * from login where username = '$username' and password = '$password'";
+        $result = mysqli_query($conn, $sql);
+        $row = mysqli_fetch_array($result, MYSQLI_ASSOC);
+        $count = mysqli_num_rows($result);
+        if($count==1){
+            header("Location:welcome.php");
         }
-
-        if ($match) {
-            session_regenerate_id(true);
-            $_SESSION['user_id']  = $user['id'] ?? null;
-            $_SESSION['username'] = $user['username'];
-            header('Location: index.php');
-            exit;
+        else{
+            echo `<script>
+                window.location.href = "index.php";
+                alert("Login failed. Invalid username or password!!!")
+            </script>` ;
         }
-
-
-        $error = 'Incorrect username or password.';
     }
-}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
