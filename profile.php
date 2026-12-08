@@ -19,6 +19,25 @@
     //edit image
 
     $message = "";
+    $pfp = "uploads/default.jpg";
+
+    //check for image
+    if(file_exists('uploads/'."User".$id."."."jpg") || file_exists('uploads/'."User".$id."."."jpeg") || file_exists('uploads/'."User".$id."."."png") || file_exists('uploads/'."User".$id."."."pdf")){
+        if(file_exists('uploads/'."User".$id."."."jpg")){
+            $pfp = 'uploads/'."User".$id."."."jpg";
+        }
+        else if(file_exists('uploads/'."User".$id."."."jpeg")){
+            $pfp = 'uploads/'."User".$id."."."jpeg";
+        }
+        else if(file_exists('uploads/'."User".$id."."."png")){
+            $pfp ='uploads/'."User".$id."."."png";
+        }
+        else{
+            $pfp = 'uploads/'."User".$id."."."pdf";
+        }
+    }
+        
+    // upload image
     if(isset($_POST['submit'])){
         $file = $_FILES['file'];
         $fileName = $file['name'];
@@ -31,6 +50,7 @@
         $fileActualExt = strtolower(end($fileExt));
 
         $allowed = array('jpg','jpeg','png','pdf');
+
         if(in_array($fileActualExt,$allowed)){
             if($fileError === 0){
 
@@ -39,6 +59,7 @@
                     $fileDestination = 'uploads/'.$fileNameNew;
                     move_uploaded_file($fileTmpName,$fileDestination);
                     $message = "File uploaded!";
+                    $pfp = $fileDestination;
                 }else{
                     $message = "File is too large!";
                 }
@@ -96,7 +117,7 @@
 
     <div class="mainwrapper">
         <div class="profileLeft">
-        <img src="bread.png"></br>
+        <img src= <?php echo($pfp)?>></br>
         <form method="POST" enctype="multipart/form-data">
             <input type='file' name='file'>
             <button type="submit" name="submit">UPLOAD</button>
