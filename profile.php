@@ -16,6 +16,14 @@
     $stmt->bind_result($id, $username, $email_db, $birthday);
     $stmt->fetch();
     $stmt->close();
+
+    //get bookings data from database
+    $bookingstmt = $conn->prepare("SELECT BookingID, UserID, movieDate, movieName, bookingType, seatNo FROM booking WHERE UserID = ?");
+    $bookingstmt->bind_param("i", $id);
+    $bookingstmt->execute();
+    $bookingstmt->bind_result($bookingID, $id, $movieDate, $movieName, $bookingType, $seatNo);
+    $bookingstmt->fetch();
+    $bookingstmt->close();
     //edit image
 
     $message = "";
@@ -72,9 +80,8 @@
             $message = "Cannot upload files of this type";
 
         }
-
-
         }
+
 
 
 ?>
@@ -135,6 +142,7 @@
         <div class="profileRight">
             <h2>Bookings</h2>
             <div class="bookingsWrapper">
+                
 
             </div>
         </div> 
