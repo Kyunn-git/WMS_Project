@@ -22,13 +22,12 @@ include 'database/connect_db.php';
         }
         else{
             $query = "INSERT INTO users(id, username, email, user_password, birthday) VALUES('', '$username', '$email', '$hashed_pass','$birthday')";
-        if(mysqli_query($conn, $query)){
-            echo "DATA INSERTED SUCCESSFULLY";
+        if(!mysqli_query($conn, $query)){
+            echo "ERROR";
             
         }
-        
         else{
-            echo"error";
+            $message="account registered!";
         }
         
      }

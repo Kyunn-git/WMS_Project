@@ -13,10 +13,13 @@
 
     // get booking type & seat
     if(isset($_POST['submitseating'])){
-        $_SESSION['bookingType'] = $_POST["bookingType"];
+        $_SESSION['bookingType'] = $_POST["pax"];
         $_SESSION['seat'] = $_POST["SeatOption"];
-        header("Location: FoodOrdering.php");
-        exit();
+        $_SESSION['movie'] = $movie;
+        $_SESSION['date'] = $date;
+
+         header("Location: confirmation.php");
+         exit();
     }
 
 ?>
@@ -99,7 +102,7 @@
                 <p>Pax Booked: <span id="paxBooked"></span></p> 
                 <p>Seat: <span id="seatSelected"></span></p>
             </div>
-            <input type=submit name="submitseating" value="NEXT">
+            <input type=submit name="submitseating" id="submitseating" value="NEXT">
             <script src="seatBooking.js"></script>
             </form>
         </div>

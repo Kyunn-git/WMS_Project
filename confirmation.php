@@ -1,6 +1,54 @@
 <?php
     session_start();
     include 'database/connect_db.php';
+   
+    if(!isset($_SESSION['movie'])){
+        header("Location: Movies.php");
+        exit();
+    }
+    // get info
+      $movie = $_SESSION['movie'];
+      $date = $_SESSION['date'];
+      $bookingType = $_SESSION['bookingType'];
+      $seat = $_SESSION['seat'];
+
+      $membership = "";
+
+      try{
+     if(isset($_SESSION['movie'],$_SESSION['date'],$_SESSION['bookingType'],$_SESSION['seat'])){
+        
+      
+      //check if logged in
+        if(isset($_SESSION['email'])){
+          $email = $_SESSION['email'];
+          $useridstmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
+          $useridstmt->bind_param("s", $email);
+          $useridstmt->execute();
+          $useridstmt->bind_result($id);
+          $useridstmt->fetch();
+          $useridstmt->close();
+          
+          $query = "INSERT INTO booking(BookingID, UserID, movieDate, movieName, bookingType, seatNo)
+          VALUES('','$id','$date','$movie','$bookingType','$seat')";
+          if(!mysqli_query($conn, $query)){
+            echo "DATA INSERT FAILED";
+          }
+          $membership = "<p>You have a membership perk!<br> (Collect a drink of your choice upon entry)</p>";
+          }
+     }
+      else{
+        $query = "INSERT INTO booking(BookingID, UserID, movieDate, movieName, bookingType, seatNo)
+            VALUES('','','$date','$movie','$bookingType','$seat')";
+            if(mysqli_query($conn, $query)){
+              echo "DATA INSERTED";
+            }
+            }
+
+     }
+      catch (Exception $e){
+        echo 'Caught exception: ', $e->getMessage(), "\n";
+     }
+    
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -38,15 +86,19 @@
   <main>
     <div class="page-head">
       <h1>You're booked!</h1>
-      <p>Thank you for your payment. Your booking is confirmed.</p>
-      <p>Your booking details and QR code have been sent to your email. Please show the QR code at the entrance.</p>
+      <p>Your booking is confirmed.</p>
+      <p> Please save this ticket somewhere safe, and show the QR code at the entrance.</p>
     </div>
     <div class="ticketWrapper">
       <div class="e-ticket">
         <h2 style="font-family: Limelight, serif;">Coffee Roll</h2>
         <p style="font-size: larger;">e-ticket</p>
+        <p>Movie: <?php echo($movie)?></p>
+        <p>Date: <?php echo($date)?></p>
+        <p> <?php echo($bookingType)?> booking (Seat: <?php echo($seat)?>)<p>
         <img src="imgs/QRTicket.png">
-        <p style="text-align: justify; padding: 1em;">An email has been sent to you with this e-ticket and additional information about your booking.
+        <?php echo($membership)?>
+        <p style="text-align: justify; padding: 1em;">
           Please make sure at least one person arrives 5 minutes before your booking, to prevent the slot from being let go.
         </p>
       </div>
