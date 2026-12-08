@@ -1,6 +1,10 @@
 <?php
-    session_start();
-    include 'database/connect_db.php';
+session_start();
+$conn = new mysqli('localhost', 'root', '', 'coffee_roll', 3307);
+if ($conn->connect_error) {
+    die('Connection failed: ' . $conn->connect_error);
+}
+$conn->set_charset('utf8mb4');
 $errors = [];
 $old = ['name' => '', 'email' => '', 'phone' => '', 'reference' => '', 'subject' => '', 'message' => ''];
 $allowedSubjects = ['Booking problem', 'Refund or cancellation', 'Payment issue', 'Feedback or suggestion', 'Other'];
@@ -66,10 +70,9 @@ function e($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>☕︎ Contact Us</title>
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="contact.css">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Limelight&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-</head>
 </head>
 <body>
   <div id="navbar" style="z-index: 2;">
@@ -110,7 +113,7 @@ function e($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
       <section class="form-card" aria-labelledby="formTitle">
         <h2 id="formTitle">Send a message</h2>
 
-        <form id="contactForm" novalidate>
+        <form id="contactForm" method="post" action="contact.php" novalidate>   
           <div class="field-row">
             <div class="field">
               <label for="name">Full name</label>
@@ -165,12 +168,6 @@ function e($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
 
     <script>
     const form = document.getElementById('contactForm');
-    const formSuccess = document.getElementById('formSuccess');
-    const successText = document.getElementById('successText');
-    const newMessageBtn = document.getElementById('newMessageBtn');
-    const popup = document.getElementById('popup');
-    const popupText = document.getElementById('popupText');
-    const popupClose = document.getElementById('popupClose');
     const messageBox = document.getElementById('message');
     const counter = document.getElementById('counter');
 
@@ -212,15 +209,6 @@ function e($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
       popupClose.focus();
     }
 
-    function closePopup() {
-      popup.hidden = true;
-    }
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!validate()) return;
-
-      const name = document.getElementById('name').value.trim();
       const text = 'Thank you, ' + name + '. We will reply within 2 working days.';
 
       successText.textContent = text;
@@ -230,20 +218,10 @@ function e($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
       formSuccess.hidden = false;
       form.reset();
       counter.textContent = '0 / 500';
-    });
 
-    newMessageBtn.addEventListener('click', function () {
-      formSuccess.hidden = true;
-      form.hidden = false;
-    });
-
-    popupClose.addEventListener('click', closePopup);
-    popup.addEventListener('click', function (e) {
-      if (e.target === popup) closePopup();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !popup.hidden) closePopup();
-    });
+   form.addEventListener('submit', function (e) {
+  if (!validate()) e.preventDefault();
+});
   </script>
 
   </main>
