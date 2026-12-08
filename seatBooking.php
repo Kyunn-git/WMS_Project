@@ -8,6 +8,7 @@
     }
 
     $movie = $_SESSION['movie'];
+    $date = $_SESSION['date'];
 
 
     // get booking type & seat
@@ -94,7 +95,7 @@
             
             <div class="details">
                 <h2>Booking Details</h2>
-                <p>Selected Movie: <?php echo($movie)?></p>
+                <p>Selected Movie: <?php echo($movie)?> (<?php echo($date)?>)</p>
                 <p>Pax Booked: <span id="paxBooked"></span></p> 
                 <p>Seat: <span id="seatSelected"></span></p>
             </div>

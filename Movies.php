@@ -7,6 +7,25 @@
         session_start();
         $_SESSION['movie'] = $_POST["bookMovie"];
         $message = $_SESSION['movie'];
+
+        // store dates
+        if($_SESSION['movie'] === "The Crystal Seer"){
+            $_SESSION['date'] = "2026-11-15";
+        }
+        else if($_SESSION['movie'] === "Kronos"){
+            $_SESSION['date'] = "2026-11-19";
+        }
+        else if($_SESSION['movie'] === "La Traviata"){
+            $_SESSION['date'] = "2026-11-21";
+        }
+        else if($_SESSION['movie'] === "Spirited Away"){
+            $_SESSION['date'] = "2026-12-1";
+        }
+        else if($_SESSION['movie'] === "Hong Kong 1997"){
+            $_SESSION['date'] = "2026-12-6";
+        }
+
+
         header("Location: seatbooking.php");
         exit();
 
