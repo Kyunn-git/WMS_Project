@@ -76,13 +76,20 @@ function openCart() {
     if (cart.length === 0) {
         itemsContainer.innerHTML = "<p style='text-align: center;'>Your cart is empty.</p>";
     } else {
+        let itemsordered = [];
         cart.forEach(item => {
+            itemsordered.push(item.name,item.quantity);
             let itemTotal = item.quantity * item.price;
             let row = document.createElement('div');
             row.className = "receipt-item-row";
             row.innerHTML = `<span>${item.name} (x${item.quantity})</span> <span>$${itemTotal}</span>`;
             itemsContainer.appendChild(row);
-        });
+        }
+
+    )
+    let itemstext = itemsordered.toString(); 
+    ;
+
     }
 
     const subtotalDisplay = document.getElementById('subtotal');

@@ -77,8 +77,9 @@ function e($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
         <div class="navbuttons">
             <a href="Movies.php">Book</a>
             <a href="menu.php">Menu</a>
+            <a href="contact.php">Contact Us</a>
             <a href="profile.php">Profile</a>
-            <a href="login.php">Login</a>
+
     </div>
     </div>
     <div id="navVertical" style="z-index: 2;">
@@ -87,8 +88,9 @@ function e($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
         <div class="navbuttonsV">
             <a href="Movies.php">Book</a>
             <a href="menu.php">Menu</a>
+            <a href="contact.php">Contact Us</a>
             <a href="profile.php">Profile</a>
-            <a href="login.php">Login</a>
+
         </div>
     </div>
         <script src="navbar.js"></script>
