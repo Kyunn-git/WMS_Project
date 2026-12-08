@@ -117,7 +117,9 @@
 
     <div class="mainwrapper">
         <div class="profileLeft">
+        <div class="pfp">
         <img src= <?php echo($pfp)?>></br>
+        </div>
         <form method="POST" enctype="multipart/form-data">
             <input type='file' name='file'>
             <button type="submit" name="submit">UPLOAD</button>
@@ -126,7 +128,9 @@
         <p>Username: <?php echo ($username)?></p>
         <p>Email: <?php echo ($email)?></p>
         <p>DOB: <?php echo ($birthday)?></p>
-        </div>
+
+            <a class="logout" href="logout.php">Log Out</a>
+    </div>
 
         <div class="profileRight">
             <h2>Bookings</h2>
@@ -135,7 +139,6 @@
             </div>
         </div> 
     </div>
-    <a href="logout.php">Log Out</a>
-        
+
 </body>
 </html>
