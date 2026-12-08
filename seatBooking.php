@@ -1,6 +1,23 @@
 <?php
     session_start();
     include 'database/connect_db.php';
+
+    if(!isset($_SESSION['movie'])){
+        header("Location: Movies.php");
+        exit();
+    }
+
+    $movie = $_SESSION['movie'];
+
+
+    // get booking type & seat
+    if(isset($_POST['submitseating'])){
+        $_SESSION['bookingType'] = $_POST["bookingType"];
+        $_SESSION['seat'] = $_POST["SeatOption"];
+        header("Location: FoodOrdering.php");
+        exit();
+    }
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -42,12 +59,12 @@
         <div class="seatpicker">
             <p style="font-weight: bold; font-size: 2em; text-align: center;">Pick from the available seats below!</p>
             <p>Due to limited seating, we only allow reserve for one seat per booking. Please contact us if you are coming in a group of 5 or more people</p>
-            <form action="">
+            <form method="POST">
                 <label for="pax"><h2>I am booking for...</h2></label>
-                <select name="pax" id="noPax">
+                <select name="pax" id="noPax" required>
                     <option value="" disabled selected>Select No. Pax</option>
-                    <option onclick="twoPax()" value="duo">1-2 people</option>
-                    <option onclick="fourPax()" value="group">3-4 people</option>
+                    <option onclick="twoPax()" name="bookingType" value="duo">1-2 people</option>
+                    <option onclick="fourPax()" name="bookingType" value="group">3-4 people</option>
                 </select>
                     <div id="seatType">
                         <img id="twopaxPrev" src="imgs/duoseat.png">
@@ -56,7 +73,7 @@
                     <h2>Seat Selection</h2>
                 <div id="duoSeatSelector" style="display: none;">
                     <label for="seat1">Seat 1</label>
-                    <input onclick="checkSeat()" type="radio" id="seat1" name="SeatOption" value="1">
+                    <input onclick="checkSeat()" type="radio" id="seat1" name="SeatOption" value="1" required>
                     <label for="seat2">Seat 2</label>
                     <input onclick="checkSeat()" type="radio" id="seat2" name="SeatOption" value="2">
                     <label for="seat3">Seat 3</label>
@@ -74,15 +91,16 @@
                     <label for="seat5">Seat 5</label>
                     <input onclick="checkSeat()" type="radio" id="seat5" name="SeatOption" value="5">
                 </div>
-            </form>
+            
             <div class="details">
                 <h2>Booking Details</h2>
-                <p>Selected Movie: <span id="movieBooked"></span></p>
+                <p>Selected Movie: <?php echo($movie)?></p>
                 <p>Pax Booked: <span id="paxBooked"></span></p> 
                 <p>Seat: <span id="seatSelected"></span></p>
             </div>
-            <a href="FoodOrdering.php" class="goNext">NEXT</a>
+            <input type=submit name="submitseating" value="NEXT">
             <script src="seatBooking.js"></script>
+            </form>
         </div>
         <div class="seatlayout">
             <h2 style="text-align: center;">Cafe Layout</h2>

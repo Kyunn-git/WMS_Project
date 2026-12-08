@@ -1,6 +1,17 @@
 <?php
     session_start();
     include 'database/connect_db.php';
+
+    $message= "";
+    if(isset($_POST['bookMovie'])){
+        session_start();
+        $_SESSION['movie'] = $_POST["bookMovie"];
+        $message = $_SESSION['movie'];
+        header("Location: seatbooking.php");
+        exit();
+
+    }
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -56,7 +67,10 @@
                 <p>Release: 2026</p>
                 <p>A mysterious journey into the unknown...</p>
                 <p>15/11/2026 | 3:00PM-5:00PM</p>
-                <a href="seatBooking.php?movie=The%20Crystal%20Seer&date=2026-11-15" class="book-btn">Book Now!</a>            </div>
+                <form method="POST">
+                <input type="submit" name="bookMovie" value="The Crystal Seer" >
+                </form>
+            </div>
         </div>
         <div class="movie movie2" data-category="november">
             <div class="showinfo">
@@ -64,7 +78,10 @@
                 <p>Release: 1957</p>
                 <p>A thrilling adventure through time...</p>
                 <p>19/11/2026 | 11:00AM-1:00PM</p>
-                <a href="seatBooking.php?movie=Kronos&date=2026-11-19" class="book-btn">Book Now!</a>            </div>
+                <form method="POST">
+                <input type="submit" name="bookMovie" value="Kronos" >
+                </form>    
+            </div>
         </div>
         <div class="movie movie3" data-category="november">
             <div class="showinfo">
@@ -72,7 +89,10 @@
                 <p>Release: 1982</p>
                 <p>A timeless tale of love and sacrifice...</p>
                 <p>21/11/2026 | 7:00PM-9:00PM</p>
-                <a href="seatBooking.php?movie=La%20Traviata&date=2026-11-21" class="book-btn">Book Now!</a>            </div>
+                <form method="POST">
+                <input type="submit" name="bookMovie" value="La Traviata" >
+                </form>    
+            </div>
         </div>
         <div class="movie movie4" data-category="december">
             <div class="showinfo">
@@ -80,7 +100,10 @@
                 <p>Release: 2001</p>
                 <p>The supernatural adventure of a little heroine...</p>
                 <p>01/12/2026 | 11:00AM-1:00PM</p>
-                <a href="seatBooking.php?movie=Spirited%20Away&date=2026-12-01" class="book-btn">Book Now!</a>            </div>
+                <form method="POST">
+                <input type="submit" name="bookMovie" value="Spirited Away">
+                </form>
+            </div>
         </div>
         <div class="movie movie5" data-category="december">
             <div class="showinfo">
@@ -88,7 +111,9 @@
                 <p>Release: 1994</p>
                 <p>A look back on Hong Kong's history...</p>
                 <p>06/12/2026 | 5:00PM-7:00PM</p>
-                <a href="seatBooking.php?movie=Hong%20Kong%201997&date=2026-12-06" class="book-btn">Book Now!</a>
+                <form method="POST">
+                <input type="submit" name="bookMovie" value="Hong Kong 1997">
+                </form>
             </div>
         </div>
         <div class="movie movie6">
@@ -120,39 +145,37 @@
             <th>Movie</th>
             <th>Show Date</th>
             <th>Show Time</th>
-            <th>Book</th>
+
         </tr>
         <tr>
             <td>The Crystal Seer</td>
             <td>15/11/2026</td>
             <td>3:00PM-5:00PM</td>
-            <td><a href="seatBooking.php?movie=The%20Crystal%20Seer" class="book-btn">Book Now!</a>
 </td>
         </tr>
         <tr>
             <td>Kronos</td>
             <td>19/11/2026</td>
             <td>11:00AM-1:00PM</td>
-            <td><a href="seatBooking.php?movie=Kronos" class="book-btn">Book Now!</a></td>
         </tr>
         <tr>
             <td>La Traviata</td>
             <td>21/11/2026</td>
             <td>7:00PM-9:00PM</td>
-            <td><a href="seatBooking.php?movie=La%20Traviata" class="book-btn">Book Now!</a></td>
         </tr>
         <tr>
             <td>Spirited Away</td>
             <td>01/12/2026</td>
             <td>11:00AM-1:00PM</td>
-            <td><a href="seatBooking.php?movie=Spirited%20Away" class="book-btn">Book Now!</a></td>
         </tr>
         <tr>
             <td>Hong Kong 1997</td>
             <td>06/12/2026</td>
             <td>5:00PM-7:00PM</td>
-            <td><a href="seatBooking.php?movie=Hong%20Kong%201997" class="book-btn">Book Now!</a></td>
         </tr>
     </table>
+    <?php if($message) ?>
+    <?php echo $message ?>
+
 </body>
 </html>
