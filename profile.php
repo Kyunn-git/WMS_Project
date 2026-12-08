@@ -16,8 +16,6 @@
     $stmt->bind_result($id, $username, $email_db, $birthday);
     $stmt->fetch();
     $stmt->close();
-
-
     //edit image
 
 ?>
