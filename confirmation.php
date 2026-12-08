@@ -36,13 +36,6 @@
           $membership = "<p>You have a membership perk!<br> (Collect a drink of your choice upon entry)</p>";
           }
      }
-      else{
-        $query = "INSERT INTO booking(BookingID, UserID, movieDate, movieName, bookingType, seatNo)
-            VALUES('',NULL,'$date','$movie','$bookingType','$seat')";
-            if(mysqli_query($conn, $query)){
-              echo "DATA INSERTED";
-            }
-            }
 
      }
       catch (Exception $e){

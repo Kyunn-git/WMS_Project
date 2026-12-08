@@ -2,6 +2,10 @@
     session_start();
     include 'database/connect_db.php';
 
+    if(!isset($_SESSION['email'])){
+        header("Location: login.php");
+    }
+
     $message= "";
     if(isset($_POST['bookMovie'])){
         session_start();
