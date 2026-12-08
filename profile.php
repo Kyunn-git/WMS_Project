@@ -18,6 +18,44 @@
     $stmt->close();
     //edit image
 
+    $message = "";
+    if(isset($_POST['submit'])){
+        $file = $_FILES['file'];
+        $fileName = $file['name'];
+        $fileTmpName = $file['tmp_name'];
+        $fileSize = $file['size'];
+        $fileError = $file['error'];
+        $fileType = $file['type'];
+        
+        $fileExt = explode('.',$fileName);
+        $fileActualExt = strtolower(end($fileExt));
+
+        $allowed = array('jpg','jpeg','png','pdf');
+        if(in_array($fileActualExt,$allowed)){
+            if($fileError === 0){
+
+                if($fileSize < 500000){
+                    $fileNameNew = "User".$id.".".$fileActualExt;
+                    $fileDestination = 'uploads/'.$fileNameNew;
+                    move_uploaded_file($fileTmpName,$fileDestination);
+                    $message = "File uploaded!";
+                }else{
+                    $message = "File is too large!";
+                }
+
+            }else{
+                $message ="Error uploading file";
+            }
+
+        }else{
+            $message = "Cannot upload files of this type";
+
+        }
+
+
+        }
+
+
 ?>
 
 <!DOCTYPE html>
@@ -59,7 +97,11 @@
     <div class="mainwrapper">
         <div class="profileLeft">
         <img src="bread.png"></br>
-        <button>Edit Image</button>
+        <form method="POST" enctype="multipart/form-data">
+            <input type='file' name='file'>
+            <button type="submit" name="submit">UPLOAD</button>
+            <?php echo($message) ?>
+        </form> 
         <p>Username: <?php echo ($username)?></p>
         <p>Email: <?php echo ($email)?></p>
         <p>DOB: <?php echo ($birthday)?></p>
