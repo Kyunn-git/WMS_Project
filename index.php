@@ -23,7 +23,7 @@
             <a href="Movies.php">Book</a>
             <a href="menu.php">Menu</a>
             <a href="contact.php">Contact Us</a>
-            <a href="login.php">Login</a>
+            <a href="profile.php">Profile</a>
     </div>
     </div>
     <div id="navVertical" style="z-index: 2;">
@@ -33,7 +33,7 @@
             <a href="Movies.php">Book</a>
             <a href="menu.php">Menu</a>
             <a href="contact.php">Contact Us</a>
-            <a href="login.php">Login</a>
+            <a href="profile.php">Profile</a>
         </div>
     </div>
         <script src="navbar.js"></script>
