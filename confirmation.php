@@ -38,7 +38,7 @@
      }
       else{
         $query = "INSERT INTO booking(BookingID, UserID, movieDate, movieName, bookingType, seatNo)
-            VALUES('','','$date','$movie','$bookingType','$seat')";
+            VALUES('',NULL,'$date','$movie','$bookingType','$seat')";
             if(mysqli_query($conn, $query)){
               echo "DATA INSERTED";
             }
@@ -48,6 +48,10 @@
       catch (Exception $e){
         echo 'Caught exception: ', $e->getMessage(), "\n";
      }
+     unset($_SESSION['movie']);
+     unset($_SESSION['date']);
+     unset($_SESSION['bookingType']);
+     unset($_SESSION['seat']);
     
 ?>
 <!DOCTYPE html>

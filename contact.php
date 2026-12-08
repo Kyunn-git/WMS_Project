@@ -1,67 +1,26 @@
 <?php
 session_start();
-$conn = new mysqli('localhost', 'root', '', 'coffee_roll', 3307);
-if ($conn->connect_error) {
-    die('Connection failed: ' . $conn->connect_error);
-}
-$conn->set_charset('utf8mb4');
-$errors = [];
-$old = ['name' => '', 'email' => '', 'phone' => '', 'reference' => '', 'subject' => '', 'message' => ''];
-$allowedSubjects = ['Booking problem', 'Refund or cancellation', 'Payment issue', 'Feedback or suggestion', 'Other'];
+include 'database/connect_db.php';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    foreach ($old as $key => $unused) {
-        $old[$key] = trim($_POST[$key] ?? '');
-    }
+$message="";
+  if(isset($_POST['submit'])){
+    $name = $_POST['name'];
+    $email = $_POST['email'];
+    $phone = $_POST['phone'];
+    $bookingref = $_POST['reference'];
+    $subject = $_POST['subject'];
+    $message = $_POST['message'];
+    $query = "INSERT INTO contact_queries(id,name,email,phone,booking_reference,subject,message,status,created_at)
+    VALUES('','$name','$email','$phone','$bookingref','$subject','$message','new','')";
 
-    if ($old['name'] === '' || mb_strlen($old['name']) > 100) {
-        $errors['name'] = 'Please enter your name.';
+    if(mysqli_query($conn, $query)){
+      $message = "Feedback recorded, thank you!";
     }
-    if (!filter_var($old['email'], FILTER_VALIDATE_EMAIL) || mb_strlen($old['email']) > 150) {
-        $errors['email'] = 'Please enter a valid email.';
+    else{
+      $message ="error connecting to database! feedback not recorded!";
     }
-    if ($old['phone'] !== '' && !preg_match('/^[0-9+\-\s]{9,15}$/', $old['phone'])) {
-        $errors['phone'] = 'Please enter a valid phone number.';
-    }
-    if (mb_strlen($old['reference']) > 20) {
-        $errors['reference'] = 'Booking reference is too long.';
-    }
-    if (!in_array($old['subject'], $allowedSubjects, true)) {
-        $errors['subject'] = 'Please choose a subject.';
-    }
-    if ($old['message'] === '' || mb_strlen($old['message']) > 500) {
-        $errors['message'] = 'Please enter a message (max 500 characters).';
-    }
+  }
 
-    if (empty($errors)) {
-        $phone = $old['phone'] === '' ? null : $old['phone'];
-        $ref   = $old['reference'] === '' ? null : $old['reference'];
-
-        $stmt = $conn->prepare(
-            'INSERT INTO contact_queries (name, email, phone, booking_reference, subject, message)
-             VALUES (?, ?, ?, ?, ?, ?)'
-        );
-        $stmt->bind_param('ssssss', $old['name'], $old['email'], $phone, $ref, $old['subject'], $old['message']);
-
-        if ($stmt->execute()) {
-            $stmt->close();
-            $_SESSION['contact_sent_name'] = $old['name'];
-            header('Location: contact.php?sent=1');
-            exit;
-        }
-        $stmt->close();
-        $errors['form'] = 'Something went wrong saving your message. Please try again.';
-    }
-}
-
-$sent = isset($_GET['sent']) && isset($_SESSION['contact_sent_name']);
-$sentName = '';
-if ($sent) {
-    $sentName = $_SESSION['contact_sent_name'];
-    unset($_SESSION['contact_sent_name']); 
-}
-
-function e($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -110,7 +69,7 @@ function e($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
         <li><h2>Email us</h2><p>support@watchpartycafe.example</p></li>
       </ul>
 
-      <section class="form-card" aria-labelledby="formTitle">
+      <section class="form-card" aria-labelledby="formTitle" method="POST"> 
         <h2 id="formTitle">Send a message</h2>
 
         <form id="contactForm" method="post" action="contact.php" novalidate>   
@@ -135,7 +94,7 @@ function e($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
             </div>
             <div class="field">
               <label for="reference">Booking reference <span class="opt">(optional)</span></label>
-              <input type="text" id="reference" name="reference" placeholder="SHW-XXXXXXXX">
+              <input type="text" id="reference" name="reference" placeholder="BKN-1">
               <span class="error-msg" id="referenceError"></span>
             </div>
           </div>
@@ -160,7 +119,8 @@ function e($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
             <span class="error-msg" id="messageError"></span>
           </div>
 
-          <button class="btn" type="submit">Send message</button>
+          <button class="btn" type="submit" name="submit">Send message</button>
+          <?php echo($message);?>
         </form>
 
       </section>
