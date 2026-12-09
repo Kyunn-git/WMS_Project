@@ -1,3 +1,41 @@
+<?php
+    session_start();
+    include 'database/connect_db.php';
+
+    if(!isset($_SESSION['email'])){
+        header("Location: login.php");
+    }
+
+    $message= "";
+    if(isset($_POST['bookMovie'])){
+        session_start();
+        $_SESSION['movie'] = $_POST["bookMovie"];
+        $message = $_SESSION['movie'];
+
+        // store dates
+        if($_SESSION['movie'] === "The Crystal Seer"){
+            $_SESSION['date'] = "2026-11-15";
+        }
+        else if($_SESSION['movie'] === "Kronos"){
+            $_SESSION['date'] = "2026-11-19";
+        }
+        else if($_SESSION['movie'] === "La Traviata"){
+            $_SESSION['date'] = "2026-11-21";
+        }
+        else if($_SESSION['movie'] === "Spirited Away"){
+            $_SESSION['date'] = "2026-12-1";
+        }
+        else if($_SESSION['movie'] === "Hong Kong 1997"){
+            $_SESSION['date'] = "2026-12-6";
+        }
+
+
+        header("Location: seatbooking.php");
+        exit();
+
+    }
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,25 +47,26 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Limelight&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-</head>
     <title>☕︎ Movies</title>
 </head>
 <body>
    <div id="navbar" style="z-index: 2;">
-        <h1><a href="index.html">Coffee Roll</a></h1>
+        <h1><a href="index.php">Coffee Roll</a></h1>
         <div class="navbuttons">
-            <a href="Movies.html">Book</a>
-            <a href="menu.html">Menu</a>
-            <a href="contact.html">Contact Us</a>
+            <a href="Movies.php">Book</a>
+            <a href="menu.php">Menu</a>
+            <a href="contact.php">Contact Us</a>
+            <a href="profile.php">Profile</a>
     </div>
     </div>
     <div id="navVertical" style="z-index: 2;">
         <span id="pullNav" onclick="toggleSidebar()">></span>
-        <h1><a href="index.html">Coffee Roll</a></h1>
+        <h1><a href="index.php">Coffee Roll</a></h1>
         <div class="navbuttonsV">
-            <a href="Movies.html">Book</a>
-            <a href="menu.html">Menu</a>
-            <a href="contact.html">Contact Us</a>
+            <a href="Movies.php">Book</a>
+            <a href="menu.php">Menu</a>
+            <a href="contact.php">Contact Us</a>
+            <a href="profile.php">Profile</a>
         </div>
     </div>
         <script src="navbar.js"></script>
@@ -37,6 +76,7 @@
             Our little team makes sure to update our catalogue <br> often so that no one goes hungry (or thirsty!) for a
             quick watch. We're not just any old cinema, though; we keep      <br>  limited slots for each film,
         leaving ample room for everyone to meet fellow film enthusiasts over a few snacks.</p>
+        <div class="audiodiv"> Whirr - Coffee & TV: <audio controls><source src="audiovideo\CoffeenTV.mp3">Your browser does not support audio files!</audio></div>
     </div>
     <div class="filterbtns">
         <button class="filter" data-target="all">Show All</button>
@@ -51,7 +91,9 @@
                 <p>Release: 2026</p>
                 <p>A mysterious journey into the unknown...</p>
                 <p>15/11/2026 | 3:00PM-5:00PM</p>
-                <a href="seatBooking.html?movie=The%20Crystal%20Seer" class="book-btn">Book Now!</a>
+                <form method="POST">
+                Book now: <input type="submit" name="bookMovie" value="The Crystal Seer" >
+                </form>
             </div>
         </div>
         <div class="movie movie2" data-category="november">
@@ -60,7 +102,9 @@
                 <p>Release: 1957</p>
                 <p>A thrilling adventure through time...</p>
                 <p>19/11/2026 | 11:00AM-1:00PM</p>
-               <a href="seatBooking.html?movie=Kronos" class="book-btn">Book Now!</a>
+                <form method="POST">
+                Book now: <input type="submit" name="bookMovie" value="Kronos" >
+                </form>    
             </div>
         </div>
         <div class="movie movie3" data-category="november">
@@ -69,7 +113,9 @@
                 <p>Release: 1982</p>
                 <p>A timeless tale of love and sacrifice...</p>
                 <p>21/11/2026 | 7:00PM-9:00PM</p>
-                <a href="seatBooking.html?movie=La%20Traviata" class="book-btn">Book Now!</a>
+                <form method="POST">
+                Book now: <input type="submit" name="bookMovie" value="La Traviata" >
+                </form>    
             </div>
         </div>
         <div class="movie movie4" data-category="december">
@@ -78,7 +124,9 @@
                 <p>Release: 2001</p>
                 <p>The supernatural adventure of a little heroine...</p>
                 <p>01/12/2026 | 11:00AM-1:00PM</p>
-                <a href="seatBooking.html?movie=Spirited%20Away" class="book-btn">Book Now!</a>
+                <form method="POST">
+                Book now: <input type="submit" name="bookMovie" value="Spirited Away">
+                </form>
             </div>
         </div>
         <div class="movie movie5" data-category="december">
@@ -87,7 +135,9 @@
                 <p>Release: 1994</p>
                 <p>A look back on Hong Kong's history...</p>
                 <p>06/12/2026 | 5:00PM-7:00PM</p>
-                <a href="seatBooking.html?movie=Hong%20Kong%201997" class="book-btn">Book Now!</a>
+                <form method="POST">
+                Book now: <input type="submit" name="bookMovie" value="Hong Kong 1997">
+                </form>
             </div>
         </div>
         <div class="movie movie6">
@@ -119,44 +169,37 @@
             <th>Movie</th>
             <th>Show Date</th>
             <th>Show Time</th>
-            <th>Book</th>
+
         </tr>
         <tr>
             <td>The Crystal Seer</td>
             <td>15/11/2026</td>
             <td>3:00PM-5:00PM</td>
-            <td><a href="seatBooking.html?movie=The%20Crystal%20Seer" class="book-btn">Book Now!</a>
 </td>
         </tr>
         <tr>
             <td>Kronos</td>
             <td>19/11/2026</td>
             <td>11:00AM-1:00PM</td>
-            <td><a href="seatBooking.html?movie=Kronos" class="book-btn">Book Now!</a></td>
         </tr>
         <tr>
             <td>La Traviata</td>
             <td>21/11/2026</td>
             <td>7:00PM-9:00PM</td>
-            <td><a href="seatBooking.html?movie=La%20Traviata" class="book-btn">Book Now!</a></td>
         </tr>
         <tr>
             <td>Spirited Away</td>
             <td>01/12/2026</td>
             <td>11:00AM-1:00PM</td>
-            <td><a href="seatBooking.html?movie=Spirited%20Away" class="book-btn">Book Now!</a></td>
         </tr>
         <tr>
             <td>Hong Kong 1997</td>
             <td>06/12/2026</td>
             <td>5:00PM-7:00PM</td>
-            <td><a href="seatBooking.html?movie=Hong%20Kong%201997" class="book-btn">Book Now!</a></td>
         </tr>
     </table>
-    <div class="footer">
-        <div>
-            <p>© 2026 Coffee Roll. All rights reserved.</p>
-        </div>
-    </div>  
+    <?php if($message) ?>
+    <?php echo $message ?>
+
 </body>
 </html>

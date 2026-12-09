@@ -1,3 +1,28 @@
+<?php
+    session_start();
+    include 'database/connect_db.php';
+
+    if(!isset($_SESSION['movie'])){
+        header("Location: Movies.php");
+        exit();
+    }
+
+    $movie = $_SESSION['movie'];
+    $date = $_SESSION['date'];
+
+
+    // get booking type & seat
+    if(isset($_POST['submitseating'])){
+        $_SESSION['bookingType'] = $_POST["pax"];
+        $_SESSION['seat'] = $_POST["SeatOption"];
+        $_SESSION['movie'] = $movie;
+        $_SESSION['date'] = $date;
+
+         header("Location: confirmation.php");
+         exit();
+    }
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,20 +38,22 @@
 </head>
 <body>
      <div id="navbar" style="z-index: 2;">
-        <h1><a href="index.html">Coffee Roll</a></h1>
+        <h1><a href="index.php">Coffee Roll</a></h1>
         <div class="navbuttons">
-            <a href="Movies.html">Book</a>
-            <a href="menu.html">Menu</a>
-            <a href="contact.html">Contact Us</a>
+            <a href="Movies.php">Book</a>
+            <a href="menu.php">Menu</a>
+            <a href="contact.php">Contact Us</a>
+            <a href="profile.php">Profile</a>
     </div>
     </div>
     <div id="navVertical" style="z-index: 2;">
         <span id="pullNav" onclick="toggleSidebar()">></span>
-        <h1><a href="index.html">Coffee Roll</a></h1>
+        <h1><a href="index.php">Coffee Roll</a></h1>
         <div class="navbuttonsV">
-            <a href="Movies.html">Book</a>
-            <a href="menu.html">Menu</a>
-            <a href="contact.html">Contact Us</a>
+            <a href="Movies.php">Book</a>
+            <a href="menu.php">Menu</a>
+            <a href="contact.php">Contact Us</a>
+            <a href="profile.php">Profile</a>
         </div>
     </div>
         <script src="navbar.js"></script>
@@ -36,12 +63,12 @@
         <div class="seatpicker">
             <p style="font-weight: bold; font-size: 2em; text-align: center;">Pick from the available seats below!</p>
             <p>Due to limited seating, we only allow reserve for one seat per booking. Please contact us if you are coming in a group of 5 or more people</p>
-            <form action="">
+            <form method="POST">
                 <label for="pax"><h2>I am booking for...</h2></label>
-                <select name="pax" id="noPax">
+                <select name="pax" id="noPax" required>
                     <option value="" disabled selected>Select No. Pax</option>
-                    <option onclick="twoPax()" value="duo">1-2 people</option>
-                    <option onclick="fourPax()" value="group">3-4 people</option>
+                    <option onclick="twoPax()" name="bookingType" value="duo">1-2 people</option>
+                    <option onclick="fourPax()" name="bookingType" value="group">3-4 people</option>
                 </select>
                     <div id="seatType">
                         <img id="twopaxPrev" src="imgs/duoseat.png">
@@ -50,7 +77,7 @@
                     <h2>Seat Selection</h2>
                 <div id="duoSeatSelector" style="display: none;">
                     <label for="seat1">Seat 1</label>
-                    <input onclick="checkSeat()" type="radio" id="seat1" name="SeatOption" value="1">
+                    <input onclick="checkSeat()" type="radio" id="seat1" name="SeatOption" value="1" required>
                     <label for="seat2">Seat 2</label>
                     <input onclick="checkSeat()" type="radio" id="seat2" name="SeatOption" value="2">
                     <label for="seat3">Seat 3</label>
@@ -68,15 +95,16 @@
                     <label for="seat5">Seat 5</label>
                     <input onclick="checkSeat()" type="radio" id="seat5" name="SeatOption" value="5">
                 </div>
-            </form>
+            
             <div class="details">
                 <h2>Booking Details</h2>
-                <p>Selected Movie: <span id="movieBooked"></span></p>
+                <p>Selected Movie: <?php echo($movie)?> (<?php echo($date)?>)</p>
                 <p>Pax Booked: <span id="paxBooked"></span></p> 
                 <p>Seat: <span id="seatSelected"></span></p>
             </div>
-            <a href="FoodOrdering.html" class="goNext">NEXT</a>
+            <input type=submit name="submitseating" id="submitseating" value="NEXT">
             <script src="seatBooking.js"></script>
+            </form>
         </div>
         <div class="seatlayout">
             <h2 style="text-align: center;">Cafe Layout</h2>

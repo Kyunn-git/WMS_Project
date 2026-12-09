@@ -73,7 +73,7 @@ background-image: linear-gradient(90deg,rgba(0, 0, 0, 1) 0%, rgb(79, 14, 20) 56%
     padding-left: 2vw; 
     transition-duration: 120ms;
     display: none;
-    transform: translateX(-17em);
+    transform: translateX(-15em);
 }
 
 #navVertical h1 a{

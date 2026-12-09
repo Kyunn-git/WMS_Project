@@ -1,3 +1,27 @@
+<?php
+session_start();
+include 'database/connect_db.php';
+
+$message="";
+  if(isset($_POST['submit'])){
+    $name = $_POST['name'];
+    $email = $_POST['email'];
+    $phone = $_POST['phone'];
+    $bookingref = $_POST['reference'];
+    $subject = $_POST['subject'];
+    $message = $_POST['message'];
+    $query = "INSERT INTO contact_queries(id,name,email,phone,booking_reference,subject,message,status,created_at)
+    VALUES('','$name','$email','$phone','$bookingref','$subject','$message','new','')";
+
+    if(mysqli_query($conn, $query)){
+      $message = "Feedback recorded, thank you!";
+    }
+    else{
+      $message ="error connecting to database! feedback not recorded!";
+    }
+  }
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,27 +30,29 @@
     <title>☕︎ Contact Us</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/contact.css">
-     <!-- Fonts (COPY FOR ALL PAGES)-->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Limelight&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 </head>
-</head>
 <body>
   <div id="navbar" style="z-index: 2;">
-        <h1><a href="index.html">Coffee Roll</a></h1>
+        <h1><a href="index.php">Coffee Roll</a></h1>
         <div class="navbuttons">
-            <a href="Movies.html">Book</a>
-            <a href="menu.html">Menu</a>
-            <a href="contact.html">Contact Us</a>
+            <a href="Movies.php">Book</a>
+            <a href="menu.php">Menu</a>
+            <a href="contact.php">Contact Us</a>
+            <a href="profile.php">Profile</a>
+
     </div>
     </div>
     <div id="navVertical" style="z-index: 2;">
         <span id="pullNav" onclick="toggleSidebar()">></span>
-        <h1><a href="index.html">Coffee Roll</a></h1>
+        <h1><a href="index.php">Coffee Roll</a></h1>
         <div class="navbuttonsV">
-            <a href="Movies.html">Book</a>
-            <a href="menu.html">Menu</a>
-            <a href="contact.html">Contact Us</a>
+            <a href="Movies.php">Book</a>
+            <a href="menu.php">Menu</a>
+            <a href="contact.php">Contact Us</a>
+            <a href="profile.php">Profile</a>
+
         </div>
     </div>
         <script src="navbar.js"></script>
@@ -43,10 +69,10 @@
         <li><h2>Email us</h2><p>support@watchpartycafe.example</p></li>
       </ul>
 
-      <section class="form-card" aria-labelledby="formTitle">
+      <section class="form-card" aria-labelledby="formTitle" method="POST"> 
         <h2 id="formTitle">Send a message</h2>
 
-        <form id="contactForm" novalidate>
+        <form id="contactForm" method="post" action="contact.php" novalidate>   
           <div class="field-row">
             <div class="field">
               <label for="name">Full name</label>
@@ -68,7 +94,7 @@
             </div>
             <div class="field">
               <label for="reference">Booking reference <span class="opt">(optional)</span></label>
-              <input type="text" id="reference" name="reference" placeholder="SHW-XXXXXXXX">
+              <input type="text" id="reference" name="reference" placeholder="BKN-1">
               <span class="error-msg" id="referenceError"></span>
             </div>
           </div>
@@ -93,7 +119,8 @@
             <span class="error-msg" id="messageError"></span>
           </div>
 
-          <button class="btn" type="submit">Send message</button>
+          <button class="btn" type="submit" name="submit">Send message</button>
+          <?php echo($message);?>
         </form>
 
       </section>
@@ -101,16 +128,9 @@
 
     <script>
     const form = document.getElementById('contactForm');
-    const formSuccess = document.getElementById('formSuccess');
-    const successText = document.getElementById('successText');
-    const newMessageBtn = document.getElementById('newMessageBtn');
-    const popup = document.getElementById('popup');
-    const popupText = document.getElementById('popupText');
-    const popupClose = document.getElementById('popupClose');
     const messageBox = document.getElementById('message');
     const counter = document.getElementById('counter');
 
-    // Character counter
     messageBox.addEventListener('input', function () {
       counter.textContent = messageBox.value.length + ' / 500';
     });
@@ -149,15 +169,6 @@
       popupClose.focus();
     }
 
-    function closePopup() {
-      popup.hidden = true;
-    }
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!validate()) return;
-
-      const name = document.getElementById('name').value.trim();
       const text = 'Thank you, ' + name + '. We will reply within 2 working days.';
 
       successText.textContent = text;
@@ -167,20 +178,10 @@
       formSuccess.hidden = false;
       form.reset();
       counter.textContent = '0 / 500';
-    });
 
-    newMessageBtn.addEventListener('click', function () {
-      formSuccess.hidden = true;
-      form.hidden = false;
-    });
-
-    popupClose.addEventListener('click', closePopup);
-    popup.addEventListener('click', function (e) {
-      if (e.target === popup) closePopup();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !popup.hidden) closePopup();
-    });
+   form.addEventListener('submit', function (e) {
+  if (!validate()) e.preventDefault();
+});
   </script>
 
   </main>

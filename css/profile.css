@@ -1,0 +1,83 @@
+.mainwrapper{
+    display: flex;
+    justify-content:space-around;
+    padding-top: 10vh;
+}
+
+.profileLeft, .profileRight{
+    background-color: black;
+    padding: 2em;
+}
+
+.profileLeft{
+    width: 30%;
+}
+
+.profileRight{
+    width: 50%;
+}
+
+.profileRight h2{
+    text-align: center;
+
+}
+
+.pfp img{
+    width: 8em;
+    height: 8em;
+    object-fit: cover;
+}
+
+
+.logout{
+    display: block;
+        background-color: #FFE2D1;
+        padding: 0.4em;
+        text-align: center;
+        color: black;
+        text-decoration: none;
+        font-family: "PT Serif", serif;
+        font-weight: bold;
+       
+}
+
+.bookingItem{
+    display: flex;
+    justify-content: space-between;
+    background-color: #8B3A3A;
+    border: dashed #FFE2D1 0.1em;
+    margin-bottom: 1em;
+}
+
+.bookingDetails, .Del{
+    margin: 0.5vw;
+}
+
+.cancelButton{
+    background-color: #FFE2D1;
+    color: black;
+    font-family: "PT Serif", serif;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    padding: 0.5em;
+
+}
+
+@media only screen and (max-width: 600px){
+    .mainwrapper{
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cancelButton{
+        padding: 0.5vw;
+    }
+
+    .profileLeft, .profileRight{
+    width: inherit;
+    }
+
+
+}
