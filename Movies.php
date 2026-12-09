@@ -76,6 +76,7 @@
             Our little team makes sure to update our catalogue <br> often so that no one goes hungry (or thirsty!) for a
             quick watch. We're not just any old cinema, though; we keep      <br>  limited slots for each film,
         leaving ample room for everyone to meet fellow film enthusiasts over a few snacks.</p>
+        <div class="audiodiv"> Whirr - Coffee & TV: <audio controls><source src="audiovideo\CoffeenTV.mp3">Your browser does not support audio files!</audio></div>
     </div>
     <div class="filterbtns">
         <button class="filter" data-target="all">Show All</button>

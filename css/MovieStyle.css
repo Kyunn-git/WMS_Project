@@ -265,6 +265,18 @@ h2 {
     animation: fadeInAnimation 0.4s ease-in-out forwards;
 }
 
+.audiodiv{
+    display: flex;
+    justify-content: center;
+    gap: 1em;
+    font-family: Limelight, serif;
+    font-size: large;
+    line-height: 2em;
+    margin-bottom: 0.5em;
+}
+
+
+
 @keyframes fadeUp {
   0% {
     opacity: 0;
