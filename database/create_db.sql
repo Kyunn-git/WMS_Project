@@ -11,7 +11,7 @@ CREATE TABLE users(
     email VARCHAR(100) NOT NULL,
     user_password VARCHAR(225) NOT NULL,
     birthday DATE NOT NULL,
-    pfp_file_dir VARCHAR(255) DEFAULT 'uploads/default.jpg'
+    pfp_file_dir VARCHAR(255) NOT NULL DEFAULT 'uploads/default.jpg'
 );
 -- creates booking table 
 CREATE TABLE booking( 
@@ -38,3 +38,13 @@ CREATE TABLE IF NOT EXISTS contact_queries (
     created_at        TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Testing data
+
+INSERT INTO `users` (`id`, `username`, `email`, `user_password`, `birthday`, `pfp_file_dir`) 
+VALUES 
+(NULL, 'tester1', 'tester1@email.com', '$2y$10$meTjKyx70WTGrLuXLW7nqup5mYAW/THM5aRn2P3vQ3zkQEjhkWK7K', '2001-11-14', 'uploads/default.jpg'),
+(NULL, 'tester2', 'tester2@email.com', '$2y$10$rpUZtF2PBFsY6sMiGFVikOvpvXYAVbBLURwcSH4w3aUzUvc70/T5y', '2026-12-09', 'uploads/User2.png');
+
+INSERT INTO `booking` (`BookingID`, `UserID`, `movieDate`, `movieName`, `bookingType`, `seatNo`) 
+VALUES (NULL, '2', '2026-11-21', 'La Traviata', 'duo', '1');
