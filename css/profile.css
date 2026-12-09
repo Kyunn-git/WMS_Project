@@ -6,6 +6,7 @@
 
 .profileLeft, .profileRight{
     background-color: black;
+    padding: 2em;
 }
 
 .profileLeft{
@@ -37,4 +38,28 @@
         text-decoration: none;
         font-family: "PT Serif", serif;
         font-weight: bold;
+       
+}
+
+.bookingItem{
+    display: flex;
+    justify-content: space-between;
+    background-color: #8B3A3A;
+    border: dashed #FFE2D1 0.1em;
+    margin-bottom: 1em;
+}
+
+.bookingDetails, .Del{
+    margin: 0.5vw;
+}
+
+.cancelButton{
+    background-color: #FFE2D1;
+    color: black;
+    font-family: "PT Serif", serif;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    padding: 0.5em;
+
 }

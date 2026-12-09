@@ -17,13 +17,15 @@
     $stmt->fetch();
     $stmt->close();
 
-    //get bookings data from database
-    $bookingstmt = $conn->prepare("SELECT BookingID, UserID, movieDate, movieName, bookingType, seatNo FROM booking WHERE UserID = ?");
-    $bookingstmt->bind_param("i", $id);
-    $bookingstmt->execute();
-    $bookingstmt->bind_result($bookingID, $id, $movieDate, $movieName, $bookingType, $seatNo);
-    $bookingstmt->fetch();
-    $bookingstmt->close();
+    //delete booking
+    if(isset($_GET["cancel"])){
+    $id = $_GET["cancel"];
+    $delsql = "DELETE FROM booking WHERE bookingID = $id";
+    $conn->query($delsql);
+    header("Location: profile.php");
+    exit();
+    }
+    
     //edit image
 
     $message = "";
@@ -141,10 +143,40 @@
 
         <div class="profileRight">
             <h2>Bookings</h2>
+            
             <div class="bookingsWrapper">
-                
+                    <?php
+                    $booksql = "SELECT BookingID, UserID, movieDate, movieName, bookingType, seatNo FROM booking WHERE UserID = $id";
+                    $bookrs = $conn->query($booksql);
+                    if($bookrs->num_rows > 0){
+                        while($row = $bookrs->fetch_assoc()){
+                            $bookingID = $row['BookingID'];
+                            $movieDate =$row['movieDate'];
+                            $movieName =$row['movieName'];
+                            $bookingType = $row['bookingType'];
+                            $seatNo = $row['seatNo'];
+                        echo '<div class="bookingItem"> 
+                        <div class="bookingDetails">
+                        <h3 style="font-weight:light;">'. $movieDate .'</h3> 
+                        <p style=" font-size:larger; transform: translateY(-2.5vh);">
+                        Showing:'. $movieName . ' </br>
+                        Booking ID: BKN-'.$bookingID.'</p>
+                        </div>
+                        <div class="Del">
+                                <a class="cancelButton" href="deleteBooking.php?id='.$bookingID.'">Cancel Booking</a>
+                        </div>
+                    </div>';
+                    }
+                    }else{
+                        echo "No bookings";
+                    }
+                    
+
+                    
+                    ?>
 
             </div>
+            
         </div> 
     </div>
 
