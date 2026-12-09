@@ -10,7 +10,8 @@ CREATE TABLE users(
     username VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL,
     user_password VARCHAR(225) NOT NULL,
-    birthday DATE NOT NULL
+    birthday DATE NOT NULL,
+    pfp_file_dir VARCHAR(255) DEFAULT 'uploads/default.jpg'
 );
 -- creates booking table 
 CREATE TABLE booking( 
