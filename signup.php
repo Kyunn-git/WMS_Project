@@ -20,6 +20,7 @@ include 'database/connect_db.php';
         if($checkEmailStmt->num_rows > 0){
             $message ="Email already registered.";
         }
+        //creates the account (CRUD Create)
         else{
             $query = "INSERT INTO users(id, username, email, user_password, birthday) VALUES('', '$username', '$email', '$hashed_pass','$birthday')";
         if(!mysqli_query($conn, $query)){

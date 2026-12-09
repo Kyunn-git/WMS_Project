@@ -10,14 +10,14 @@
 
     //get data of user from database
 
-    $stmt = $conn->prepare("SELECT id, username, email, birthday FROM users WHERE email = ?");
+    $stmt = $conn->prepare("SELECT id, username, email, birthday,pfp_file_dir FROM users WHERE email = ?");
     $stmt->bind_param("s", $email);
     $stmt->execute();
-    $stmt->bind_result($id, $username, $email_db, $birthday);
+    $stmt->bind_result($id, $username, $email_db, $birthday,$pfp);
     $stmt->fetch();
     $stmt->close();
 
-    //delete booking
+    //delete booking (CRUD Delete)
     if(isset($_GET["cancel"])){
     $id = $_GET["cancel"];
     $delsql = "DELETE FROM booking WHERE bookingID = $id";
@@ -29,23 +29,6 @@
     //edit image
 
     $message = "";
-    $pfp = "uploads/default.jpg";
-
-    //check for image
-    if(file_exists('uploads/'."User".$id."."."jpg") || file_exists('uploads/'."User".$id."."."jpeg") || file_exists('uploads/'."User".$id."."."png") || file_exists('uploads/'."User".$id."."."pdf")){
-        if(file_exists('uploads/'."User".$id."."."jpg")){
-            $pfp = 'uploads/'."User".$id."."."jpg";
-        }
-        else if(file_exists('uploads/'."User".$id."."."jpeg")){
-            $pfp = 'uploads/'."User".$id."."."jpeg";
-        }
-        else if(file_exists('uploads/'."User".$id."."."png")){
-            $pfp ='uploads/'."User".$id."."."png";
-        }
-        else{
-            $pfp = 'uploads/'."User".$id."."."pdf";
-        }
-    }
         
     // upload image
     if(isset($_POST['submit'])){
@@ -69,7 +52,11 @@
                     $fileDestination = 'uploads/'.$fileNameNew;
                     move_uploaded_file($fileTmpName,$fileDestination);
                     $message = "File uploaded!";
-                    $pfp = $fileDestination;
+
+                    // Change image for user (Crud Update)
+                    $pfpsql = "UPDATE users SET pfp_file_dir='$fileDestination' WHERE id='$id'";
+                    $conn->query($pfpsql);
+                    header("Location:profile.php");
                 }else{
                     $message = "File is too large!";
                 }
@@ -83,6 +70,9 @@
 
         }
         }
+
+
+
 
 
 
@@ -146,6 +136,7 @@
             
             <div class="bookingsWrapper">
                     <?php
+                    // get bookings assigned to this id (CRUD Read)
                     $booksql = "SELECT BookingID, UserID, movieDate, movieName, bookingType, seatNo FROM booking WHERE UserID = $id";
                     $bookrs = $conn->query($booksql);
                     if($bookrs->num_rows > 0){
