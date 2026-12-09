@@ -44,6 +44,7 @@ main {
 }
 
 .page-head {
+  animation: fadeUp 1s ease-out forwards;
   margin-bottom: 32px;
 }
 
@@ -295,5 +296,16 @@ textarea.invalid,
 
   .form-card {
     padding: 24px 18px;
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(5vw);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);   
   }
 }
