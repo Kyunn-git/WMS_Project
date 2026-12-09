@@ -63,3 +63,21 @@
     padding: 0.5em;
 
 }
+
+@media only screen and (max-width: 600px){
+    .mainwrapper{
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cancelButton{
+        padding: 0.5vw;
+    }
+
+    .profileLeft, .profileRight{
+    width: inherit;
+    }
+
+
+}

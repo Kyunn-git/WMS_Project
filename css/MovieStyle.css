@@ -235,6 +235,20 @@ th, td {
     pointer-events: none;
 }
 
+
+input {
+    background-color: #4F0E14;
+    color: #FFE2D1;
+    font-family: Limelight, serif;
+    font-size: 1em;
+    border: none;
+
+}
+
+input:hover{
+    background-color: #69161e;
+}
+
 h2 {
     margin-left: 44vw;
     font-size: 2em;
@@ -265,4 +279,41 @@ h2 {
 @keyframes fade {
   from {opacity: 0.4} 
   to {opacity: 1}
+}
+
+/* Responsive */
+
+@media only screen and (max-width: 600px){
+    .moviecont{
+        display: block;
+    }
+
+    .movie{
+        width: 60vw;
+        height:80vh;
+    }
+
+    .showinfo p{
+        font-size: 1em;
+    }
+    
+    body{
+        text-align: center;
+    }
+
+    .tbls {
+    margin-left: 0;
+    margin-top: 0;
+    margin-bottom: 2vw;
+    } 
+
+    h2{
+        margin-left: 0;
+        text-align: center;
+    }
+
+    .upcoming{
+        padding-left: 20vw;
+
+    }
 }

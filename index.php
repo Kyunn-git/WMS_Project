@@ -17,23 +17,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Limelight&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 </head>
 <body>
-   <div id="navbar" style="z-index: 2;">
+     <div id="navbar" style="z-index: 2;">
         <h1><a href="index.php">Coffee Roll</a></h1>
         <div class="navbuttons">
             <a href="Movies.php">Book</a>
             <a href="menu.php">Menu</a>
             <a href="contact.php">Contact Us</a>
             <a href="profile.php">Profile</a>
+
     </div>
     </div>
     <div id="navVertical" style="z-index: 2;">
         <span id="pullNav" onclick="toggleSidebar()">></span>
         <h1><a href="index.php">Coffee Roll</a></h1>
-        <div class="navbuttons">
+        <div class="navbuttonsV">
             <a href="Movies.php">Book</a>
             <a href="menu.php">Menu</a>
             <a href="contact.php">Contact Us</a>
             <a href="profile.php">Profile</a>
+
         </div>
     </div>
         <script src="navbar.js"></script>

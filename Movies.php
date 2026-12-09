@@ -91,7 +91,7 @@
                 <p>A mysterious journey into the unknown...</p>
                 <p>15/11/2026 | 3:00PM-5:00PM</p>
                 <form method="POST">
-                <input type="submit" name="bookMovie" value="The Crystal Seer" >
+                Book now: <input type="submit" name="bookMovie" value="The Crystal Seer" >
                 </form>
             </div>
         </div>
@@ -102,7 +102,7 @@
                 <p>A thrilling adventure through time...</p>
                 <p>19/11/2026 | 11:00AM-1:00PM</p>
                 <form method="POST">
-                <input type="submit" name="bookMovie" value="Kronos" >
+                Book now: <input type="submit" name="bookMovie" value="Kronos" >
                 </form>    
             </div>
         </div>
@@ -113,7 +113,7 @@
                 <p>A timeless tale of love and sacrifice...</p>
                 <p>21/11/2026 | 7:00PM-9:00PM</p>
                 <form method="POST">
-                <input type="submit" name="bookMovie" value="La Traviata" >
+                Book now: <input type="submit" name="bookMovie" value="La Traviata" >
                 </form>    
             </div>
         </div>
@@ -124,7 +124,7 @@
                 <p>The supernatural adventure of a little heroine...</p>
                 <p>01/12/2026 | 11:00AM-1:00PM</p>
                 <form method="POST">
-                <input type="submit" name="bookMovie" value="Spirited Away">
+                Book now: <input type="submit" name="bookMovie" value="Spirited Away">
                 </form>
             </div>
         </div>
@@ -135,7 +135,7 @@
                 <p>A look back on Hong Kong's history...</p>
                 <p>06/12/2026 | 5:00PM-7:00PM</p>
                 <form method="POST">
-                <input type="submit" name="bookMovie" value="Hong Kong 1997">
+                Book now: <input type="submit" name="bookMovie" value="Hong Kong 1997">
                 </form>
             </div>
         </div>

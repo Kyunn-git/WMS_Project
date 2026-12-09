@@ -13,7 +13,7 @@ window.onscroll = function(){
     prevScrollpos = curScrollpos;
 } 
 
-    var barOpen = "true";
+    var barOpen = "false";
 
 function toggleSidebar(){
     if (barOpen == "false"){
@@ -22,7 +22,7 @@ function toggleSidebar(){
         document.getElementById("pullNav").innerHTML = "<";
     } 
     else if (barOpen == "true"){
-        document.getElementById("navVertical").style.transform = "translateX(-17em)";
+        document.getElementById("navVertical").style.transform = "translateX(-15em)";
         barOpen = "false";
         document.getElementById("pullNav").innerHTML = ">";
     }

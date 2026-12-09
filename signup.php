@@ -92,7 +92,7 @@ include 'database/connect_db.php';
         <?php if ($message): ?>
         <?php echo $message; ?>
         <?php endif; ?>
-        <p>Already have an account? <a href="login.php">Log in here</a></p>
+        <p class="switch">Already have an account? <a href="login.php">Log in here</a></p>
     </section>
 </div>
 </body>
