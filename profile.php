@@ -161,9 +161,6 @@
                     }else{
                         echo "No bookings";
                     }
-                    
-
-                    
                     ?>
 
             </div>

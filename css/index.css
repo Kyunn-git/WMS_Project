@@ -41,6 +41,11 @@ body{
 }
 
 /* Intro */
+
+#intro{
+    position: relative;
+}
+
 #intro p{
     animation: intofade 1s;
     text-align: left;
@@ -51,6 +56,27 @@ body{
     animation: intofade 1s;
     padding-top: 10vh;
 }
+
+.videocont{
+    position: absolute;
+    overflow: hidden;
+    height: inherit;
+        transform: translateX(-4em);
+
+}
+
+.videocont video{
+    width: 100vw;
+    height: 200vh;
+    object-fit: cover;
+    filter: brightness(50%);
+
+}
+
+.introcont{
+    position: absolute;
+}
+
 /* Booking promotion */
 
 #booking{
@@ -227,6 +253,7 @@ body{
 }
 
 }
+
 
 
 

@@ -41,13 +41,19 @@
         <script src="navbar.js"></script>
         <!-- COPY-PASTE PORTION ENDS HERE -->
     <div class="mainwrap">
+        
         <section id="intro">
+            <div class="videocont">
+             <video autoplay muted loop id="indexvideo"><source src="video/index.mp4"></video>  
+            </div>
+            <div class="introcont"> 
             <h1 style="font-family: Limelight;">Coffee <br>Roll</h1>
             <p>
                 Welcome to Coffee Roll! We are film collective that offers daily
                 movie showings in a cozy upstairs cafe. Enjoy old cinema with good company, warm atmosphere,
                 and a curated selection of food and drinks.
                 Whether you're a film fanatic or a watch-party foodie, give us the honor of being the hot chocolate to your movie night!</p>
+            </div>
         </section>
         <section id="booking">
             <h2>Sit With Us</h2>
